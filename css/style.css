@@ -1,0 +1,157 @@
+/* Custom Palette & Variables */
+:root {
+    --bg-app: #f4f6f9;
+    --purple-primary: #6366f1;
+    --purple-hover: #4f46e5;
+    --teal-avatar: #0d9488;
+    --orange-subtle: #fff7ed;
+    --red-subtle: #fef2f2;
+}
+
+body.bg-app {
+    background-color: var(--bg-app);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Helper Utilities */
+.fs-7 { font-size: 0.8rem; }
+.fs-8 { font-size: 0.725rem; }
+
+.bg-purple {
+    background-color: var(--purple-primary) !important;
+}
+
+.text-purple {
+    color: var(--purple-primary) !important;
+}
+
+.btn-purple {
+    background-color: var(--purple-primary);
+    border: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-purple:hover {
+    background-color: var(--purple-hover);
+}
+
+.bg-teal {
+    background-color: var(--teal-avatar) !important;
+}
+
+.bg-orange-light {
+    background-color: var(--orange-subtle);
+}
+
+.bg-red-light {
+    background-color: var(--red-subtle);
+}
+
+/* Navbar Elements */
+.brand-icon {
+    width: 42px;
+    height: 42px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-img {
+    object-fit: cover;
+    width: 50px;
+}
+
+/* Stat Cards */
+.stat-card {
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* Search Bar */
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 1.2rem;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+}
+
+.search-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Contact Card UI */
+.avatar-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+}
+
+.badge-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+.btn-action {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+}
+
+.btn-light-success {
+    background-color: #e6f4ea;
+}
+
+.btn-light-purple {
+    background-color: #eeedfd;
+}
+
+/* Side Widgets */
+.widget-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.avatar-sm {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+}
+
+/* Modal Styling */
+.modal-avatar {
+    width: 90px;
+    height: 90px;
+    background-color: #3b82f6 !important;
+}
