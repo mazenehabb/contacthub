@@ -84,7 +84,6 @@ saveContactBtn.addEventListener('click', function (e) {
             group: groupSelectInput.value
         };
 
-        // 1️⃣ تحديد هل العملية إضافة أم تعديل
         if (mode === "create") {
             contactsUsAll.push(contactUsObj);
 
@@ -98,9 +97,9 @@ saveContactBtn.addEventListener('click', function (e) {
             });
 
         } else if (mode === "edit") {
-            contactsUsAll[editIndex] = contactUsObj; // استبدال العنصر القديم بالجديد
-            mode = "create"; // إعادة الوضع للافتراضي
-            saveContactBtn.innerHTML = "Add Contact"; // إرجاع النص الأساسي للزرار
+            contactsUsAll[editIndex] = contactUsObj; 
+            mode = "create"; 
+            saveContactBtn.innerHTML = "Add Contact"; 
 
             Swal.fire({
                 title: "تم التحديث!",
@@ -111,7 +110,6 @@ saveContactBtn.addEventListener('click', function (e) {
             });
         }
 
-        // 2️⃣ تصفية المفضلة والطوارئ من المصفوفة الرئيسية مباشرة لضمان عدم التكرار
         contactsFavorite = contactsUsAll.filter(function (contact) {
             return contact.isFavorite === true;
         });
@@ -120,12 +118,10 @@ saveContactBtn.addEventListener('click', function (e) {
             return contact.isEmergency === true;
         });
 
-        // 3️⃣ حفظ كل المصفوفات في الـ Local Storage
         localStorage.setItem("contactsUsAll", JSON.stringify(contactsUsAll));
         localStorage.setItem("contactsFavorite", JSON.stringify(contactsFavorite));
         localStorage.setItem("contactsEmergency", JSON.stringify(contactsEmergency));
 
-        // 4️⃣ تنظيف الفورم وتحديث العرض وقفل المودال
         clearForm();
         displayAllContacts();
         displayFavoriteContacts();
@@ -276,8 +272,6 @@ function displayAllContacts() {
         emergencyCount.innerHTML = 0
     }
 }
-
-
 
 function displayFavoriteContacts() {
     var box = '';
