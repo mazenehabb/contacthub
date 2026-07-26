@@ -19,6 +19,8 @@ var contactsUsAll = [];
 var contactsFavorite = [];
 var contactsEmergency = [];
 var contactUsObj = {};
+var mode = 'create'; 
+var editIndex;
 if(localStorage.getItem("contactsUsAll")){
     contactsUsAll = JSON.parse(localStorage.getItem("contactsUsAll"));
     displayAllContacts();
@@ -63,51 +65,75 @@ emailAddressInput.addEventListener("input", function() {
     validateInput(emailAddressInput, emailRegex); 
 });
 
-saveContactBtn.addEventListener('click' , function(e){
+saveContactBtn.addEventListener('click', function (e) {
     e.preventDefault();
+
     var isNameValid = validateInput(fullNameInput, nameRegex);
     var isPhoneValid = validateInput(phoneNumberInput, phoneRegex);
     var isEmailValid = validateInput(emailAddressInput, emailRegex);
+
     if (isNameValid && isPhoneValid && isEmailValid) {
-    contactUsObj = {
-        name: fullNameInput.value,
-        phone: phoneNumberInput.value,
-        email: emailAddressInput.value,
-        address: addressInput.value,
-        isFavorite: isFavoriteInput.checked,
-        isEmergency: isEmergencyInput.checked,
-        group: groupSelectInput.value
+
+        var contactUsObj = {
+            name: fullNameInput.value,
+            phone: phoneNumberInput.value,
+            email: emailAddressInput.value,
+            address: addressInput.value,
+            isFavorite: isFavoriteInput.checked,
+            isEmergency: isEmergencyInput.checked,
+            group: groupSelectInput.value
         };
-        contactsUsAll.push(contactUsObj);
-        localStorage.setItem("contactsUsAll" , JSON.stringify(contactsUsAll))
-        console.log(JSON.parse(localStorage.getItem("contactsUsAll")));
-        
-        if(contactUsObj.isEmergency){
-        contactsEmergency.push(contactUsObj);
-        localStorage.setItem("contactsEmergency" , JSON.stringify(contactsEmergency))
-        console.log(JSON.parse(localStorage.getItem("contactsEmergency")));
+
+        // 1️⃣ تحديد هل العملية إضافة أم تعديل
+        if (mode === "create") {
+            contactsUsAll.push(contactUsObj);
+
+            Swal.fire({
+                title: "تم الحفظ!",
+                text: "تمت إضافة جهة الاتصال بنجاح",
+                icon: "success",
+                draggable: true,
+                timer: 2000,
+                showConfirmButton: false
+            });
+
+        } else if (mode === "edit") {
+            contactsUsAll[editIndex] = contactUsObj; // استبدال العنصر القديم بالجديد
+            mode = "create"; // إعادة الوضع للافتراضي
+            saveContactBtn.innerHTML = "Add Contact"; // إرجاع النص الأساسي للزرار
+
+            Swal.fire({
+                title: "تم التحديث!",
+                text: "تم تعديل جهة الاتصال بنجاح",
+                icon: "success",
+                timer: 2000,
+                showConfirmButton: false
+            });
         }
-        if(contactUsObj.isFavorite){
-        contactsFavorite.push(contactUsObj);
-        localStorage.setItem("contactsFavorite" , JSON.stringify(contactsFavorite))
-        console.log(JSON.parse(localStorage.getItem("contactsFavorite")));
-        }
+
+        // 2️⃣ تصفية المفضلة والطوارئ من المصفوفة الرئيسية مباشرة لضمان عدم التكرار
+        contactsFavorite = contactsUsAll.filter(function (contact) {
+            return contact.isFavorite === true;
+        });
+
+        contactsEmergency = contactsUsAll.filter(function (contact) {
+            return contact.isEmergency === true;
+        });
+
+        // 3️⃣ حفظ كل المصفوفات في الـ Local Storage
+        localStorage.setItem("contactsUsAll", JSON.stringify(contactsUsAll));
+        localStorage.setItem("contactsFavorite", JSON.stringify(contactsFavorite));
+        localStorage.setItem("contactsEmergency", JSON.stringify(contactsEmergency));
+
+        // 4️⃣ تنظيف الفورم وتحديث العرض وقفل المودال
         clearForm();
-        
         displayAllContacts();
         displayFavoriteContacts();
         displayEmergencyContacts();
-        Swal.fire({
-            title: "تم الحفظ!",
-            text: "تمت إضافة جهة الاتصال بنجاح",
-            icon: "success",
-            draggable: true,
-            timer: 2000, 
-            showConfirmButton: false 
-        });
+
         document.querySelector('[data-bs-dismiss="modal"]').click();
 
-    }else{
+    } else {
         Swal.fire({
             title: "بيانات غير صالحة!",
             text: "برجاء التأكد من كتابة الاسم، التليفون، والإيميل بشكل صحيح.",
@@ -115,7 +141,6 @@ saveContactBtn.addEventListener('click' , function(e){
             confirmButtonColor: "#d33"
         });
     }
-    
 });
 function clearForm() {
     fullNameInput.value = "";
@@ -218,7 +243,7 @@ function displayAllContacts() {
                                             title="Toggle Emergency">
                                         <i class="fa-solid fa-heart"></i>
                                     </button>
-                                    <button class="btn btn-action btn-light text-secondary rounded-circle" title="Edit">
+                                    <button onclick="editContact(${i})" class="btn btn-action btn-light text-secondary rounded-circle" title="Edit">
                                         <i class="fa-solid fa-pen"></i>
                                     </button>
                                     <button onclick="deleteItem(${i})" class="btn btn-action btn-light text-secondary rounded-circle"
@@ -380,6 +405,22 @@ function deleteItem(index) {
     });
 
     
+}
+function editContact(index) {
+    console.log(index);
+    console.log(contactsUsAll[index]);
+    fullNameInput.value = contactsUsAll[index].name;
+    emailAddressInput.value = contactsUsAll[index].email;
+    phoneNumberInput.value = contactsUsAll[index].phone;
+    isFavoriteInput.checked = contactsUsAll[index].isFavorite;
+    isEmergencyInput.checked = contactsUsAll[index].isEmergency;
+    groupSelectInput.value = contactsUsAll[index].group;
+    editIndex = index
+    mode = "edit"
+    saveContactBtn.innerHTML = "Save Edit";
+    var myModalEl = document.getElementById('contactModal'); 
+    var myModal = bootstrap.Modal.getOrCreateInstance(myModalEl);
+    myModal.show();
 }
 searchInput.addEventListener('input', function () {
     var searchValue = searchInput.value.toLowerCase();
